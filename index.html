@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>HIVE — Hospitality Intelligence & Venue Engine</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#080809;color:#F4F4F5;font-family:-apple-system,'Inter',sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(245,158,11,.015)1px,transparent 1px),linear-gradient(90deg,rgba(245,158,11,.015)1px,transparent 1px);background-size:60px 60px;pointer-events:none}
+.glow{position:fixed;top:30%;left:50%;transform:translateX(-50%);width:700px;height:400px;background:radial-gradient(ellipse,rgba(245,158,11,.1)0%,transparent 70%);pointer-events:none;animation:pulse 4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.6;transform:translateX(-50%)scale(1)}50%{opacity:1;transform:translateX(-50%)scale(1.1)}}
+nav{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:20px 48px;background:rgba(8,8,9,.8);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,.07);z-index:10}
+.logo{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:700;letter-spacing:.08em;color:#F59E0B}
+main{text-align:center;padding:20px;max-width:800px;position:relative;z-index:1}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:100px;background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.25);color:#F59E0B;font-size:13px;font-weight:600;margin-bottom:32px;letter-spacing:.04em}
+.dot{width:6px;height:6px;border-radius:50%;background:#F59E0B;animation:blink 2s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+h1{font-size:clamp(42px,7vw,88px);font-weight:800;line-height:1.05;letter-spacing:-.03em;margin-bottom:24px}
+.grad{background:linear-gradient(135deg,#FCD34D,#F59E0B,#D97706);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+p{font-size:clamp(16px,2vw,20px);color:#A1A1AA;line-height:1.7;max-width:600px;margin:0 auto 40px}
+.actions{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:60px}
+.btn{padding:14px 28px;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer;border:none;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:all .2s}
+.btn-primary{background:#F59E0B;color:#000}
+.btn-primary:hover{background:#FCD34D;transform:translateY(-2px);box-shadow:0 8px 24px rgba(245,158,11,.35)}
+.btn-outline{background:transparent;color:#F4F4F5;border:1px solid rgba(255,255,255,.14)}
+.btn-outline:hover{background:#161619}
+.stats{display:flex;align-items:center;gap:40px;padding:24px 40px;background:#1A1A1E;border:1px solid rgba(255,255,255,.07);border-radius:20px;flex-wrap:wrap;justify-content:center}
+.stat-num{font-size:28px;font-weight:800;color:#F59E0B;letter-spacing:-.02em}
+.stat-lbl{font-size:11px;color:#52525B;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-top:2px}
+.divider{width:1px;height:40px;background:rgba(255,255,255,.07)}
+footer{position:fixed;bottom:0;left:0;right:0;padding:20px 48px;display:flex;align-items:center;justify-content:space-between;font-size:13px;color:#52525B;border-top:1px solid rgba(255,255,255,.07)}
+@media(max-width:640px){nav{padding:14px 20px}.stats{gap:20px;padding:20px}.divider{width:40px;height:1px}footer{flex-direction:column;gap:8px;text-align:center}}
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<nav>
+<div class="logo">
+<svg width="32" height="32" viewBox="0 0 36 36" fill="none">
+<path d="M18 2L32 10V26L18 34L4 26V10L18 2Z" fill="rgba(245,158,11,.1)" stroke="#F59E0B" stroke-width="1.5"/>
+<path d="M18 8L26 12.5V21.5L18 26L10 21.5V12.5L18 8Z" fill="rgba(245,158,11,.15)" stroke="#F59E0B" stroke-width="1"/>
+<circle cx="18" cy="17" r="3" fill="#F59E0B"/>
+</svg>
+HIVE
+</div>
+<a href="mailto:hello@hivehospitality.ai" class="btn btn-primary" style="padding:10px 20px;font-size:14px">Apply for Beta →</a>
+</nav>
+<main>
+<div class="badge"><span class="dot"></span>Private Beta — GCC Launch 2025</div>
+<h1>The AI Operating System<br>for <span class="grad">Hospitality</span></h1>
+<p>HIVE replaces fragmented tools and tribal knowledge with one unified intelligence platform — role-aware, GCC-native, and built from the ground up around AI.</p>
+<div class="actions">
+<a href="mailto:hello@hivehospitality.ai" class="btn btn-primary">Request Beta Access →</a>
+<a href="#" class="btn btn-outline">Watch Demo</a>
+</div>
+<div class="stats">
+<div><div class="stat-num">9</div><div class="stat-lbl">AI Modules</div></div>
+<div class="divider"></div>
+<div><div class="stat-num">3</div><div class="stat-lbl">Verticals</div></div>
+<div class="divider"></div>
+<div><div class="stat-num">8</div><div class="stat-lbl">Role Levels</div></div>
+<div class="divider"></div>
+<div><div class="stat-num">73%</div><div class="stat-lbl">Turnover Solved</div></div>
+<div class="divider"></div>
+<div><div class="stat-num">4-12%</div><div class="stat-lbl">Margins Protected</div></div>
+</div>
+</main>
+<footer>
+<span>© 2025 HIVE Hospitality Intelligence & Venue Engine</span>
+<span>🇦🇪 Built for the GCC · Dubai, UAE</span>
+</footer>
+</body>
+</html>
