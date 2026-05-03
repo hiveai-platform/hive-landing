@@ -1,74 +1,1109 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>HIVE — Hospitality Intelligence & Venue Engine</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>HIVE — The AI Operating System for Hospitality</title>
+<meta name="description" content="HIVE replaces fragmented hospitality tools with one unified AI platform. Role-aware intelligence for every level — from kitchen to boardroom. Built for the GCC." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
 <style>
+:root {
+  --amber: #F59E0B;
+  --amber-light: #FCD34D;
+  --amber-deep: #D97706;
+  --amber-glow: rgba(245,158,11,0.12);
+  --amber-border: rgba(245,158,11,0.3);
+  --bg: #07070A;
+  --bg-2: #0D0D12;
+  --bg-3: #13131A;
+  --bg-card: #18181F;
+  --bg-card-hover: #1E1E27;
+  --border: rgba(255,255,255,0.06);
+  --border-hover: rgba(255,255,255,0.12);
+  --text: #F0F0F4;
+  --text-muted: #9898A8;
+  --text-dim: #52525E;
+  --green: #10B981;
+  --red: #EF4444;
+  --blue: #6366F1;
+  --r: 12px;
+  --r-lg: 20px;
+  --r-xl: 28px;
+}
 *{margin:0;padding:0;box-sizing:border-box}
-body{background:#080809;color:#F4F4F5;font-family:-apple-system,'Inter',sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
-body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(245,158,11,.015)1px,transparent 1px),linear-gradient(90deg,rgba(245,158,11,.015)1px,transparent 1px);background-size:60px 60px;pointer-events:none}
-.glow{position:fixed;top:30%;left:50%;transform:translateX(-50%);width:700px;height:400px;background:radial-gradient(ellipse,rgba(245,158,11,.1)0%,transparent 70%);pointer-events:none;animation:pulse 4s ease-in-out infinite}
-@keyframes pulse{0%,100%{opacity:.6;transform:translateX(-50%)scale(1)}50%{opacity:1;transform:translateX(-50%)scale(1.1)}}
-nav{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:20px 48px;background:rgba(8,8,9,.8);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,.07);z-index:10}
-.logo{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:700;letter-spacing:.08em;color:#F59E0B}
-main{text-align:center;padding:20px;max-width:800px;position:relative;z-index:1}
-.badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:100px;background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.25);color:#F59E0B;font-size:13px;font-weight:600;margin-bottom:32px;letter-spacing:.04em}
-.dot{width:6px;height:6px;border-radius:50%;background:#F59E0B;animation:blink 2s ease-in-out infinite}
-@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
-h1{font-size:clamp(42px,7vw,88px);font-weight:800;line-height:1.05;letter-spacing:-.03em;margin-bottom:24px}
-.grad{background:linear-gradient(135deg,#FCD34D,#F59E0B,#D97706);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-p{font-size:clamp(16px,2vw,20px);color:#A1A1AA;line-height:1.7;max-width:600px;margin:0 auto 40px}
-.actions{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:60px}
-.btn{padding:14px 28px;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer;border:none;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:all .2s}
-.btn-primary{background:#F59E0B;color:#000}
-.btn-primary:hover{background:#FCD34D;transform:translateY(-2px);box-shadow:0 8px 24px rgba(245,158,11,.35)}
-.btn-outline{background:transparent;color:#F4F4F5;border:1px solid rgba(255,255,255,.14)}
-.btn-outline:hover{background:#161619}
-.stats{display:flex;align-items:center;gap:40px;padding:24px 40px;background:#1A1A1E;border:1px solid rgba(255,255,255,.07);border-radius:20px;flex-wrap:wrap;justify-content:center}
-.stat-num{font-size:28px;font-weight:800;color:#F59E0B;letter-spacing:-.02em}
-.stat-lbl{font-size:11px;color:#52525B;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-top:2px}
-.divider{width:1px;height:40px;background:rgba(255,255,255,.07)}
-footer{position:fixed;bottom:0;left:0;right:0;padding:20px 48px;display:flex;align-items:center;justify-content:space-between;font-size:13px;color:#52525B;border-top:1px solid rgba(255,255,255,.07)}
-@media(max-width:640px){nav{padding:14px 20px}.stats{gap:20px;padding:20px}.divider{width:40px;height:1px}footer{flex-direction:column;gap:8px;text-align:center}}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;line-height:1.6;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(245,158,11,0.012) 1px,transparent 1px),linear-gradient(90deg,rgba(245,158,11,0.012) 1px,transparent 1px);background-size:72px 72px;pointer-events:none;z-index:0}
+
+/* ── UTILITY ── */
+.container{max-width:1160px;margin:0 auto;padding:0 24px}
+.section{padding:100px 0;position:relative}
+.section-sm{padding:64px 0;position:relative}
+.tag{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:100px;background:var(--amber-glow);border:1px solid var(--amber-border);color:var(--amber);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-bottom:20px}
+h2.headline{font-size:clamp(32px,5vw,52px);font-weight:800;line-height:1.1;letter-spacing:-.02em;margin-bottom:16px}
+p.subhead{font-size:clamp(16px,2vw,18px);color:var(--text-muted);max-width:560px;margin:0 auto}
+.amber{color:var(--amber)}
+.center{text-align:center}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:16px 48px;background:rgba(7,7,10,0.85);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-bottom:1px solid var(--border);transition:all .3s}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo-text{font-size:20px;font-weight:800;letter-spacing:.1em;color:var(--amber)}
+.nav-links{display:flex;align-items:center;gap:28px;list-style:none}
+.nav-links a{color:var(--text-muted);text-decoration:none;font-size:14px;font-weight:500;transition:color .2s}
+.nav-links a:hover{color:var(--text)}
+.nav-cta{display:flex;align-items:center;gap:10px}
+.btn{padding:9px 18px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;border:none;transition:all .2s;text-decoration:none;display:inline-flex;align-items:center;gap:7px;font-family:inherit}
+.btn-ghost{background:transparent;color:var(--text-muted);border:1px solid var(--border)}
+.btn-ghost:hover{color:var(--text);border-color:var(--border-hover)}
+.btn-primary{background:var(--amber);color:#000}
+.btn-primary:hover{background:var(--amber-light);transform:translateY(-1px);box-shadow:0 8px 28px rgba(245,158,11,0.35)}
+.btn-lg{padding:14px 28px;font-size:15px;border-radius:10px}
+.btn-outline{background:transparent;color:var(--text);border:1px solid var(--border-hover)}
+.btn-outline:hover{background:var(--bg-3)}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:140px 24px 80px;position:relative}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:100px;background:var(--amber-glow);border:1px solid var(--amber-border);color:var(--amber);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:28px}
+.hero-eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--amber);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(0.8)}}
+.hero h1{font-size:clamp(44px,8vw,92px);font-weight:900;line-height:1.0;letter-spacing:-.04em;margin-bottom:24px;max-width:900px}
+.hero h1 .grad{background:linear-gradient(135deg,#FCD34D,#F59E0B,#D97706);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{font-size:clamp(16px,2vw,20px);color:var(--text-muted);max-width:580px;line-height:1.65;margin-bottom:36px}
+.hero-actions{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.hero-sub{font-size:13px;color:var(--text-dim)}
+.hero-sub span{color:var(--text-muted)}
+
+/* ── STATS BAR ── */
+.stats-bar{display:grid;grid-template-columns:repeat(5,1fr);gap:0;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-lg);padding:32px 40px;margin:60px 0 0;text-align:center}
+.stat-item{padding:0 24px}
+.stat-item:not(:last-child){border-right:1px solid var(--border)}
+.stat-num{font-size:32px;font-weight:900;color:var(--amber);letter-spacing:-.03em;line-height:1}
+.stat-lbl{font-size:11px;color:var(--text-dim);text-transform:uppercase;letter-spacing:.08em;margin-top:6px}
+
+/* ── PROOF BAR ── */
+.proof-bar{background:var(--bg-2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:20px 0}
+.proof-bar-inner{display:flex;align-items:center;justify-content:center;gap:48px;flex-wrap:wrap}
+.proof-bar p{font-size:12px;color:var(--text-dim);text-transform:uppercase;letter-spacing:.1em}
+.proof-badge{display:flex;align-items:center;gap:8px;color:var(--text-muted);font-size:13px;font-weight:500}
+.proof-badge svg{color:var(--amber)}
+
+/* ── PROBLEM ── */
+.problem-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px}
+.problem-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-lg);padding:32px;transition:all .3s}
+.problem-card:hover{border-color:var(--border-hover);transform:translateY(-2px)}
+.problem-icon{width:48px;height:48px;border-radius:12px;background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.2);display:flex;align-items:center;justify-content:center;margin-bottom:20px}
+.problem-icon svg{color:#EF4444}
+.problem-card h3{font-size:18px;font-weight:700;margin-bottom:10px}
+.problem-card p{font-size:14px;color:var(--text-muted);line-height:1.65}
+.problem-stat{margin-top:16px;font-size:22px;font-weight:800;color:#EF4444}
+.problem-stat span{font-size:13px;font-weight:500;color:var(--text-dim);display:block;margin-top:2px}
+
+/* ── SOLUTION ── */
+.solution-wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.solution-copy h2{text-align:left;margin-bottom:20px}
+.solution-copy p{color:var(--text-muted);font-size:16px;line-height:1.75;margin-bottom:24px}
+.solution-features{list-style:none;display:flex;flex-direction:column;gap:12px}
+.solution-features li{display:flex;align-items:flex-start;gap:12px;font-size:14px;color:var(--text-muted)}
+.solution-features li svg{color:var(--amber);flex-shrink:0;margin-top:2px}
+.solution-visual{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-xl);padding:32px;position:relative;overflow:hidden}
+.solution-visual::before{content:'';position:absolute;top:-40%;right:-20%;width:300px;height:300px;background:radial-gradient(circle,rgba(245,158,11,0.08),transparent 70%);pointer-events:none}
+.dash-header{display:flex;align-items:center;gap:8px;margin-bottom:24px}
+.dash-dot{width:10px;height:10px;border-radius:50%}
+.dash-title{font-size:13px;font-weight:600;color:var(--text-muted);margin-left:4px}
+.dash-metric{background:var(--bg-3);border:1px solid var(--border);border-radius:10px;padding:16px;margin-bottom:12px}
+.dash-metric-label{font-size:11px;color:var(--text-dim);text-transform:uppercase;letter-spacing:.06em}
+.dash-metric-val{font-size:24px;font-weight:800;color:var(--amber);line-height:1.2}
+.dash-metric-change{font-size:12px;color:var(--green);margin-top:2px}
+.dash-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dash-ai-msg{background:linear-gradient(135deg,rgba(245,158,11,0.08),rgba(245,158,11,0.02));border:1px solid var(--amber-border);border-radius:10px;padding:14px;margin-top:12px}
+.dash-ai-msg p{font-size:12px;color:var(--text-muted);line-height:1.5}
+.dash-ai-msg strong{color:var(--amber);font-size:11px;display:block;margin-bottom:4px}
+
+/* ── MODULES BENTO ── */
+.modules-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px}
+.module-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-lg);padding:28px;transition:all .3s;cursor:default}
+.module-card:hover{border-color:var(--amber-border);background:var(--bg-card-hover);transform:translateY(-2px)}
+.module-card:hover .module-icon{background:var(--amber-glow);border-color:var(--amber-border)}
+.module-card:hover .module-icon svg{color:var(--amber)}
+.module-num{font-size:11px;font-weight:700;color:var(--text-dim);letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px}
+.module-icon{width:44px;height:44px;border-radius:10px;background:var(--bg-3);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;margin-bottom:16px;transition:all .3s}
+.module-icon svg{color:var(--text-muted);transition:color .3s}
+.module-card h3{font-size:16px;font-weight:700;margin-bottom:8px}
+.module-card p{font-size:13px;color:var(--text-muted);line-height:1.55}
+.module-card.featured{grid-column:span 1;border-color:var(--amber-border);background:linear-gradient(135deg,rgba(245,158,11,0.06),var(--bg-card))}
+
+/* ── VERTICALS ── */
+.vert-tabs{display:flex;gap:0;background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:4px;margin-bottom:32px;width:fit-content}
+.vert-tab{padding:10px 24px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;border:none;background:transparent;color:var(--text-muted);transition:all .2s;font-family:inherit}
+.vert-tab.active{background:var(--amber);color:#000}
+.vert-content{display:none;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.vert-content.active{display:grid}
+.vert-copy h3{font-size:26px;font-weight:800;margin-bottom:12px}
+.vert-copy p{font-size:15px;color:var(--text-muted);margin-bottom:20px;line-height:1.7}
+.vert-features{list-style:none;display:flex;flex-direction:column;gap:10px}
+.vert-features li{display:flex;align-items:flex-start;gap:10px;font-size:14px;color:var(--text-muted)}
+.vert-features li svg{color:var(--amber);flex-shrink:0;margin-top:2px}
+.vert-visual{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-lg);padding:28px}
+.vert-stat-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.vert-stat{background:var(--bg-3);border:1px solid var(--border);border-radius:10px;padding:16px}
+.vert-stat-val{font-size:22px;font-weight:800;color:var(--amber)}
+.vert-stat-lbl{font-size:11px;color:var(--text-dim);text-transform:uppercase;letter-spacing:.06em;margin-top:3px}
+
+/* ── ROLES ── */
+.roles-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:56px}
+.role-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-lg);padding:24px;transition:all .3s}
+.role-card:hover{border-color:var(--border-hover);transform:translateY(-2px)}
+.role-level{font-size:10px;font-weight:700;color:var(--text-dim);letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+.role-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:14px;background:var(--bg-3);border:1px solid var(--border)}
+.role-icon svg{color:var(--text-muted)}
+.role-card h4{font-size:14px;font-weight:700;margin-bottom:6px}
+.role-card p{font-size:12px;color:var(--text-muted);line-height:1.5}
+
+/* ── MOAT ── */
+.moat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:56px}
+.moat-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-lg);padding:32px;text-align:center}
+.moat-icon-wrap{width:56px;height:56px;border-radius:14px;background:var(--amber-glow);border:1px solid var(--amber-border);display:flex;align-items:center;justify-content:center;margin:0 auto 20px}
+.moat-icon-wrap svg{color:var(--amber)}
+.moat-card h3{font-size:17px;font-weight:700;margin-bottom:10px}
+.moat-card p{font-size:14px;color:var(--text-muted);line-height:1.65}
+
+/* ── COMPLIANCE ── */
+.compliance-bar{background:var(--bg-2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:28px 0}
+.compliance-inner{display:flex;align-items:center;justify-content:center;gap:40px;flex-wrap:wrap}
+.compliance-badge{display:flex;align-items:center;gap:8px;padding:8px 16px;border-radius:8px;background:var(--bg-card);border:1px solid var(--border)}
+.compliance-badge svg{color:var(--amber);flex-shrink:0}
+.compliance-badge span{font-size:12px;font-weight:600;color:var(--text-muted)}
+
+/* ── PRICING ── */
+.pricing-explainer{background:var(--bg-card);border:1px solid var(--amber-border);border-radius:var(--r-lg);padding:28px 36px;margin-bottom:48px}
+.pricing-explainer h3{font-size:16px;font-weight:700;margin-bottom:12px;color:var(--amber)}
+.pricing-explainer p{font-size:14px;color:var(--text-muted);line-height:1.7;margin-bottom:12px}
+.pricing-explainer p:last-child{margin-bottom:0}
+.ai-call-examples{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.ai-call-ex{background:var(--bg-3);border:1px solid var(--border);border-radius:8px;padding:12px}
+.ai-call-ex .action{font-size:12px;font-weight:600;color:var(--text-muted)}
+.ai-call-ex .calls{font-size:18px;font-weight:800;color:var(--amber)}
+.ai-call-ex .desc{font-size:11px;color:var(--text-dim)}
+.pricing-note{font-size:13px;color:var(--text-dim);background:var(--bg-3);padding:10px 16px;border-radius:8px;margin-top:12px;border-left:3px solid var(--amber)}
+.pricing-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.pricing-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-xl);padding:28px;position:relative;transition:all .3s}
+.pricing-card.featured{border-color:var(--amber);background:linear-gradient(180deg,rgba(245,158,11,0.07) 0%,var(--bg-card) 100%)}
+.popular-badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);padding:4px 14px;background:var(--amber);color:#000;font-size:11px;font-weight:700;border-radius:100px;white-space:nowrap;letter-spacing:.04em}
+.pricing-tier{font-size:12px;font-weight:700;color:var(--text-dim);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px}
+.pricing-price{font-size:36px;font-weight:900;color:var(--text);letter-spacing:-.03em;line-height:1}
+.pricing-price sub{font-size:16px;font-weight:500;color:var(--text-muted);vertical-align:middle}
+.pricing-price .currency{font-size:18px;font-weight:600;vertical-align:top;margin-top:6px;display:inline-block;color:var(--text-muted)}
+.pricing-period{font-size:12px;color:var(--text-dim);margin-bottom:6px}
+.pricing-org{font-size:13px;color:var(--text-muted);margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+.pricing-features{list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:24px}
+.pricing-features li{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:var(--text-muted)}
+.pricing-features li svg{flex-shrink:0;margin-top:2px}
+.pricing-features li.check svg{color:var(--green)}
+.pricing-features li.limit svg{color:var(--amber)}
+.pricing-features li strong{color:var(--text);font-weight:600}
+.pricing-divider{height:1px;background:var(--border);margin:16px 0}
+.pricing-meta{font-size:12px;color:var(--text-dim);text-align:center;margin-top:12px}
+.pricing-cta{width:100%;text-align:center;justify-content:center}
+.users-note{background:var(--bg-3);border-radius:8px;padding:8px 12px;margin-bottom:16px;font-size:12px;color:var(--text-dim)}
+.users-note strong{color:var(--text-muted)}
+
+/* ── TESTIMONIALS ── */
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px}
+.testi-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-lg);padding:28px}
+.testi-stars{display:flex;gap:4px;margin-bottom:16px}
+.testi-stars svg{color:var(--amber)}
+.testi-card blockquote{font-size:15px;color:var(--text-muted);line-height:1.65;font-style:italic;margin-bottom:20px}
+.testi-author{display:flex;align-items:center;gap:12px}
+.testi-avatar{width:40px;height:40px;border-radius:50%;background:var(--amber-glow);border:1px solid var(--amber-border);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;color:var(--amber)}
+.testi-name{font-size:14px;font-weight:700}
+.testi-role{font-size:12px;color:var(--text-dim)}
+
+/* ── FAQ ── */
+.faq-list{max-width:760px;margin:56px auto 0;display:flex;flex-direction:column;gap:12px}
+.faq-item{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r)}
+.faq-q{width:100%;display:flex;align-items:center;justify-content:space-between;padding:20px 24px;background:none;border:none;color:var(--text);font-size:15px;font-weight:600;text-align:left;cursor:pointer;font-family:inherit;gap:12px}
+.faq-q svg{flex-shrink:0;color:var(--text-dim);transition:transform .3s}
+.faq-a{padding:0 24px;max-height:0;overflow:hidden;transition:all .3s;font-size:14px;color:var(--text-muted);line-height:1.7}
+.faq-item.open .faq-q svg{transform:rotate(45deg);color:var(--amber)}
+.faq-item.open .faq-a{max-height:300px;padding:0 24px 20px}
+
+/* ── FINAL CTA ── */
+.final-cta{text-align:center;padding:100px 24px;position:relative;overflow:hidden}
+.final-cta::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:600px;height:600px;background:radial-gradient(circle,rgba(245,158,11,0.08),transparent 70%);pointer-events:none}
+.final-cta h2{font-size:clamp(36px,6vw,60px);font-weight:900;letter-spacing:-.03em;margin-bottom:20px;max-width:700px;margin-left:auto;margin-right:auto}
+.final-cta p{font-size:18px;color:var(--text-muted);margin-bottom:40px;max-width:480px;margin-left:auto;margin-right:auto}
+.final-cta-actions{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+
+/* ── FOOTER ── */
+footer{background:var(--bg-2);border-top:1px solid var(--border);padding:48px 0 32px}
+.footer-inner{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:40px}
+.footer-brand .logo-text{margin-bottom:12px;display:block}
+.footer-brand p{font-size:13px;color:var(--text-dim);line-height:1.65;max-width:240px}
+.footer-col h4{font-size:12px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:14px}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.footer-col ul a{font-size:13px;color:var(--text-dim);text-decoration:none;transition:color .2s}
+.footer-col ul a:hover{color:var(--text-muted)}
+.footer-bottom{display:flex;align-items:center;justify-content:space-between;padding-top:24px;border-top:1px solid var(--border)}
+.footer-bottom p{font-size:12px;color:var(--text-dim)}
+.footer-flags{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-dim)}
+
+/* ── SCROLL REVEAL ── */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:none}
+
+/* ── RESPONSIVE ── */
+@media(max-width:768px){
+  nav{padding:14px 20px}
+  .nav-links,.nav-cta{display:none}
+  .stats-bar{grid-template-columns:repeat(3,1fr);gap:12px;padding:20px}
+  .stat-item:not(:last-child){border-right:none}
+  .problem-grid,.modules-grid,.roles-grid,.moat-grid,.testi-grid{grid-template-columns:1fr}
+  .pricing-grid{grid-template-columns:1fr}
+  .solution-wrap,.vert-content.active{grid-template-columns:1fr}
+  .footer-inner{grid-template-columns:1fr}
+  .ai-call-examples{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
-<div class="glow"></div>
+
+<!-- NAV -->
 <nav>
-<div class="logo">
-<svg width="32" height="32" viewBox="0 0 36 36" fill="none">
-<path d="M18 2L32 10V26L18 34L4 26V10L18 2Z" fill="rgba(245,158,11,.1)" stroke="#F59E0B" stroke-width="1.5"/>
-<path d="M18 8L26 12.5V21.5L18 26L10 21.5V12.5L18 8Z" fill="rgba(245,158,11,.15)" stroke="#F59E0B" stroke-width="1"/>
-<circle cx="18" cy="17" r="3" fill="#F59E0B"/>
-</svg>
-HIVE
-</div>
-<a href="mailto:hello@hivehospitality.ai" class="btn btn-primary" style="padding:10px 20px;font-size:14px">Apply for Beta →</a>
+  <a href="#" class="nav-logo">
+    <svg class="logo-hex" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M18 3L32 11V25L18 33L4 25V11L18 3Z" stroke="#F59E0B" stroke-width="1.5" fill="rgba(245,158,11,0.08)"/>
+      <path d="M18 10L26 14.5V23.5L18 28L10 23.5V14.5L18 10Z" fill="rgba(245,158,11,0.15)" stroke="#F59E0B" stroke-width="1"/>
+      <circle cx="18" cy="18" r="3" fill="#F59E0B"/>
+    </svg>
+    <span class="logo-text">HIVE</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#modules">Modules</a></li>
+    <li><a href="#verticals">Verticals</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <div class="nav-cta">
+    <a href="mailto:hello@hivehospitality.ai" class="btn btn-ghost">Sign in</a>
+    <a href="mailto:hello@hivehospitality.ai" class="btn btn-primary">Request Beta</a>
+  </div>
 </nav>
-<main>
-<div class="badge"><span class="dot"></span>Private Beta — GCC Launch 2025</div>
-<h1>The AI Operating System<br>for <span class="grad">Hospitality</span></h1>
-<p>HIVE replaces fragmented tools and tribal knowledge with one unified intelligence platform — role-aware, GCC-native, and built from the ground up around AI.</p>
-<div class="actions">
-<a href="mailto:hello@hivehospitality.ai" class="btn btn-primary">Request Beta Access →</a>
-<a href="#" class="btn btn-outline">Watch Demo</a>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">
+    <span class="dot"></span>
+    Private Beta — GCC Launch 2025
+  </div>
+  <h1>Hospitality<br/>runs on <span class="grad">intelligence.</span></h1>
+  <p>HIVE is the AI operating system built for hospitality — replacing fragmented tools and tribal knowledge with one unified platform that knows every role, every outlet, every shift.</p>
+  <div class="hero-actions">
+    <a href="mailto:hello@hivehospitality.ai" class="btn btn-primary btn-lg">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+      Request Beta Access
+    </a>
+    <a href="#modules" class="btn btn-outline btn-lg">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+      See What's Inside
+    </a>
+  </div>
+  <p class="hero-sub">No credit card required &nbsp;·&nbsp; <span>GCC-native</span> &nbsp;·&nbsp; Deployed in Dubai</p>
+
+  <div class="container">
+    <div class="stats-bar reveal">
+      <div class="stat-item"><div class="stat-num">9</div><div class="stat-lbl">AI Modules</div></div>
+      <div class="stat-item"><div class="stat-num">3</div><div class="stat-lbl">Verticals</div></div>
+      <div class="stat-item"><div class="stat-num">8</div><div class="stat-lbl">Role Levels</div></div>
+      <div class="stat-item"><div class="stat-num">73%</div><div class="stat-lbl">Staff Turnover Solved</div></div>
+      <div class="stat-item"><div class="stat-num">4–12%</div><div class="stat-lbl">Margins Protected</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROOF BAR -->
+<div class="proof-bar">
+  <div class="proof-bar-inner">
+    <p>Built for operators across</p>
+    <div class="proof-badge">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      Catering
+    </div>
+    <div class="proof-badge">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+      Restaurants
+    </div>
+    <div class="proof-badge">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+      Hotels
+    </div>
+    <div class="proof-badge">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      UAE &nbsp;·&nbsp; KSA &nbsp;·&nbsp; GCC
+    </div>
+  </div>
 </div>
-<div class="stats">
-<div><div class="stat-num">9</div><div class="stat-lbl">AI Modules</div></div>
-<div class="divider"></div>
-<div><div class="stat-num">3</div><div class="stat-lbl">Verticals</div></div>
-<div class="divider"></div>
-<div><div class="stat-num">8</div><div class="stat-lbl">Role Levels</div></div>
-<div class="divider"></div>
-<div><div class="stat-num">73%</div><div class="stat-lbl">Turnover Solved</div></div>
-<div class="divider"></div>
-<div><div class="stat-num">4-12%</div><div class="stat-lbl">Margins Protected</div></div>
+
+<!-- PROBLEM -->
+<section class="section" id="problem">
+  <div class="container">
+    <div class="center reveal">
+      <div class="tag">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        The Problem
+      </div>
+      <h2 class="headline">Hospitality is running blind.</h2>
+      <p class="subhead">Operators piece together 6–12 disconnected tools. Nothing talks to anything. Intelligence walks out the door with every staff resignation.</p>
+    </div>
+    <div class="problem-grid reveal">
+      <div class="problem-card">
+        <div class="problem-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <h3>Fragmented Tools</h3>
+        <p>POS, reservations, inventory, HR, compliance — six separate subscriptions, zero integration. Your team wastes 4+ hours daily copy-pasting between systems.</p>
+        <div class="problem-stat">6–12<span>disconnected tools per operation</span></div>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <h3>Tribal Knowledge Loss</h3>
+        <p>When your best sous chef or events coordinator leaves, they take years of supplier relationships, client preferences, and operational wisdom with them. It never comes back.</p>
+        <div class="problem-stat">73%<span>annual staff turnover in GCC hospitality</span></div>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </div>
+        <h3>Invisible Margins</h3>
+        <p>At 4–12% net margins, every wasted portion, every missed upsell, every over-staffed shift is existential. Without real-time intelligence, you're reacting to last month's problems.</p>
+        <div class="problem-stat">4–12%<span>net profit margin — zero room for error</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section class="section" style="background:var(--bg-2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div class="container">
+    <div class="solution-wrap reveal">
+      <div class="solution-copy">
+        <div class="tag">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          The Solution
+        </div>
+        <h2 class="headline" style="text-align:left">One platform.<br/>Every role.<br/>All intelligence.</h2>
+        <p>HIVE is not a chatbot bolted onto your POS. It's a role-aware AI operating system — the intelligence layer that sits above all your operations, learns your business, and gets smarter every day.</p>
+        <ul class="solution-features">
+          <li>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            Role-aware: the commis chef sees prep lists; the GM sees P&amp;L
+          </li>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            Learns your menus, clients, suppliers, and staff over time
+          </li>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            Proactive — surfaces issues before they become problems
+          </li>
+    0     <li>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            Arabic + English, RTL-ready, GCC-compliant by design
+          </li>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            Works on mobile in a hot kitchen, on a laptop in a boardroom
+          </li>
+        </ul>
+      </div>
+      <div class="solution-visual">
+        <div class="dash-header">
+          <div class="dash-dot" style="background:#EF4444"></div>
+          <div class="dash-dot" style="background:#F59E0B"></div>
+          <div class="dash-dot" style="background:#10B981"></div>
+          <span class="dash-title">HIVE Intelligence Dashboard</span>
+        </div>
+        <div class="dash-grid">
+          <div class="dash-metric">
+            <div class="dash-metric-label">Food Cost %</div>
+            <div class="dash-metric-val">28.4%</div>
+            <div class="dash-metric-change">↓ 2.1% vs target</div>
+          </div>
+          <div class="dash-metric">
+            <div class="dash-metric-label">Tonight's Covers</div>
+            <div class="dash-metric-val">186</div>
+            <div class="dash-metric-change">↑ 12% vs last Fri</div>
+          </div>
+          <div class="dash-metric">
+            <div class="dash-metric-label">Pending Quotes</div>
+      2     <div class="dash-metric-val">7</div>
+            <div class="dash-metric-change" style="color:var(--amber)">3 need follow-up</div>
+          </div>
+          <div class="dash-metric">
+            <div class="dash-metric-label">Revenue Today</div>
+            <div class="dash-metric-val">AED 42K</div>
+            <div class="dash-metric-change">On track for budget</div>
+          </div>
+        </div>
+        <div class="dash-ai-msg">
+          <strong>⬡ HIVE AI — General Manager View</strong>
+          <p>Food cost is 1.1% above this week's target. Salmon and wagyu are the key drivers. Recommend reviewing the weekend set-menu pricing before Friday service. I've drafted an adjustment for your review.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULES -->
+<section class="section" id="modules">
+  <div class="container">
+    <div class="center reveal">
+      <div class="tag">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        9 AI Modules
+      </div>
+      <h2 class="headline">Everything your operation needs.</h2>
+      <p class="subhead">Nine purpose-built modules. Every one powered by AI. Every one designed for how hospitality actually works.</p>
+    </div>
+    <div class="modules-grid reveal">
+      <div class="module-card">
+        <div class="module-num">Module 01</div>
+        <div class="module-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+        <h3>Sales &amp; Quoting</h3>
+        <p>AI-powered quote builder. Turn enquiries into proposals in minutes. Dynamic pricing, contract drafting, lead follow-up automation.</p>
+      </div>
+      <div class="module-card">
+        <div class="module-num">Module 02</div>
+        <div class="module-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg></div>
+        <h3>Menu &amp; Food Design</h3>
+        <p>Recipe costing, dietary-aware menu builder, food cost calculator, menu engineering (Stars, Plowhorses, Puzzles, Dogs analysis).</p>
+      </div>
+      <div class="module-card">
+        <div class="module-num">Module 03</div>
+        <div class="module-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></div>
+        <h3>Procurement &amp; Inventory</h3>
+        <p>Auto-generate POs, predict waste before it happens, compare supplier prices, track expiry. Stop over-ordering forever.</p>
+      </div>
+      <div class="module-card">
+        <div class="module-num">Module 04</div>
+        <div class="module-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+        <h3>Operations &amp; Logistics</h3>
+        <p>AI run sheets, smart staff scheduling, kitchen production planning, delivery routing, equipment tracking, shift handovers.</p>
+    0 </div>
+      <div class="module-card">
+        <div class="module-num">Module 05</div>
+        <div class="module-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+        <h3>Client Experience &amp; CRM</h3>
+        <p>24/7 AI client assistant, preference memory, self-serve event portal, feedback loops. Every client feels deeply known.</p>
+      </div>
+      <div class="module-card">
+        <div class="module-num">Module 06</div>
+        <div class="module-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+        <h3>Marketing &amp; Content</h3>
+        <p>Social content engine, review response AI, email campaigns in your brand voice, photography briefs, trend content calendar.</p>
+      </div>
+      <div class="module-card">
+        <div class="module-num">Module 07</div>
+        <div class="module-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+        <h3>Finance &amp; Analytics</h3>
+        <p>Real-time revenue and margin dashboard, cash flow forecasting, invoice reconciliation, RevPASH tracking, client profitability scoring.</p>
+      </div>
+      <div class="module-card">
+        <div class="module-num">Module 08</div>
+        <div class="module-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <h3>HR &amp; Training</h3>
+        <p>CV screening, digital onboarding, visa and certification expiry tracking, performance reviews, labour cost modelling, tip allocation.</p>
+      </div>
+      <div class="module-card featured">
+        <div class="module-num">Module 09</div>
+        <div class="module-icon" style="background:var(--amber-glow);border-color:var(--amber-border)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <h3>Compliance &amp; Food Safety</h3>
+        <p>Allergen management, digital HACCP, inspection readiness, incident documentation. Never fail an audit. Food safety is not a beta feature.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VERTICALS -->
+<section class="section" id="verticals" style="background:var(--bg-2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div class="container">
+    <div class="center reveal">
+      <div class="tag">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        3 Verticals
+      </div>
+      <h2 class="headline">Built for your business type.</h2>
+      <p class="subhead">HIVE runs on a shared core — but each vertical gets its own configuration, language, and AI behaviour.</p>
+    </div>
+    <div style="margin-top:40px" class="reveal">
+      <div class="vert-tabs">
+        <button class="vert-tab active" onclick="switchTab('catering')">Catering</button>
+        <button class="vert-tab" onclick="switchTab('restaurant')">Restaurant</button>
+        <button class="vert-tab" onclick="switchTab('hotel')">Hotel F&amp;B</button>
+      </div>
+      <div class="vert-content active" id="tab-catering">
+        <div class="vert-copy">
+          <h3>Built for Caterers</h3>
+          <p>From boutique events to 3,000-pax banquets — HIVE makes your catering operation faster, more profitable, and impossible to compete with.</p>
+          <ul class="vert-features">
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Quote builder — proposals in minutes, not hours</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Multi-event production planning and run sheets</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Client preference memory across all events</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Procurement per event with waste prediction</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Allergen matrix and HACCP per menu</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Ramadan mode — bulk Iftar event management</li>
+          </ul>
+        </div>
+        <div class="vert-visual">
+          <div class="vert-stat-row">
+            <div class="vert-stat"><div class="vert-stat-val">18 min</div><div class="vert-stat-lbl">Avg Quote Time</div></div>
+            <div class="vert-stat"><div class="vert-stat-val">34%</div><div class="vert-stat-lbl">Less Food Waste</div></div>
+          </div>
+          <div class="vert-stat-row">
+            <div class="vert-stat"><div class="vert-stat-val">2.4×</div><div class="vert-stat-lbl">Quote Conversion</div></div>
+            <div class="vert-stat"><div class="vert-stat-val">AED 0</div><div class="vert-stat-lbl">Missed Follow-Ups</div></div>
+          </div>
+          <div class="dash-ai-msg">
+            <strong>⬡ HIVE AI — Catering Director View</strong>
+            <p>The Al Habtoor wedding quote hasn't been followed up in 4 days. I've drafted a personalised message referencing their tasting notes. Approve to send?</p>
+          </div>
+        </div>
+      </div>
+      <div class="vert-content" id="tab-restaurant">
+        <div class="vert-copy">
+          <h3>Built for Restaurants</h3>
+          <p>Every cover counts. Every minute of table turn matters. HIVE gives your restaurant team the intelligence to run at maximum performance, every service.</p>
+          <ul class="vert-features">
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Cover forecast AI — predicts tonight before noon</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>FOH daily briefing — VIPs, dietaries, upsell targets</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Menu engineering — Stars, Plowhorses, Puzzles, Dogs</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Table turn time monitoring and alerts</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>KDS integration — kitchen ticket time intelligence</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Review response AI — reply to 50 reviews in minutes</li>
+          </ul>
+        </div>
+        <div class="vert-visual">
+          <div class="vert-stat-row">
+            <div class="vert-stat"><div class="vert-stat-val">+AED 38</div><div class="vert-stat-lbl">RevPASH Uplift</div></div>
+            <div class="vert-stat"><div class="vert-stat-val">11 min</div><div class="vert-stat-lbl">Faster Table Turn</div></div>
+          </div>
+          <div class="vert-stat-row">
+            <div class="vert-stat"><div class="vert-stat-val">94%</div><div class="vert-stat-lbl">Forecast Accuracy</div></div>
+            <div class="vert-stat"><div class="vert-stat-val">28%</div><div class="vert-stat-lbl">Less Prep Waste</div></div>
+          </div>
+          <div class="dash-ai-msg">
+            <strong>⬡ HIVE AI — Restaurant Manager View</strong>
+            <p>Tonight is fully booked. Table 7 is a 10-year anniversary — note says they love the wagyu. Table 12 is a corporate table; suggest the Blanc de Blancs on upsell.</p>
+          </div>
+        </div>
+      </div>
+      <div class="vert-content" id="tab-hotel">
+        <div class="vert-copy">
+          <h3>Built for Hotel F&amp;B</h3>
+          <p>Multi-outlet complexity, banqueting sales, brand standards, PMS integration — HIVE gives your hotel F&amp;B team unified intelligence across every outlet and event space.</p>
+          <ul class="vert-features">
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>PMS guest profile sync (Opera-compatible)</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Multi-outlet P&amp;L and food cost dashboard</li>
+      2     <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Banqueting and MICE AI — DDR, room blocks, packages</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>In-room dining order pattern analysis</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Brand standards compliance across all outlets</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Guest dietary preference retrieval at check-in</li>
+          </ul>
+        </div>
+        <div class="vert-visual">
+          <div class="vert-stat-row">
+            <div class="vert-stat"><div class="vert-stat-val">6</div><div class="vert-stat-lbl">Outlets Unified</div></div>
+            <div class="vert-stat"><div class="vert-stat-val">+22%</div><div class="vert-stat-lbl">Banquet Conversion</div></div>
+          </div>
+          <div class="vert-stat-row">
+            <div class="vert-stat"><div class="vert-stat-val">Real-time</div><div class="vert-stat-lbl">Multi-outlet P&amp;L</div></div>
+            <div class="vert-stat"><div class="vert-stat-val">1 View</div><div class="vert-stat-lbl">All Outlets</div></div>
+          </div>
+          <div class="dash-ai-msg">
+            <strong>⬡ HIVE AI — Director of F&amp;B View</strong>
+            <p>Mr Al Rashid checks in today. His Opera profile shows shellfish allergy and preference for Japanese cuisine. Pool Bar and Teppanyaki have been notified automatically.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROLES -->
+<section class="section" id="roles">
+  <div class="container">
+    <div class="center reveal">
+      <div class="tag">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        8 Role Levels
+      </div>
+      <h2 class="headline">Everyone in the operation.<br/>No one left behind.</h2>
+      <p class="subhead">From a commis chef checking an allergen on a shared tablet to a CEO reviewing portfolio P&L — HIVE knows who's asking and shows exactly what they need.</p>
+    </div>
+    <div class="roles-grid reveal">
+      <div class="role-card">
+        <div class="role-level">Level 1</div>
+        <div class="role-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/></svg></div>
+        <h4>Kitchen Staff</h4>
+        <p>Mobile-first. Prep lists, allergen flags, recipe cards, temperature logs. Large touch targets. No training required.</p>
+      </div>
+      <div class="role-card">
+        <div class="role-level">Level 2</div>
+        <div class="role-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="5"/><path d="M3 21v-2a7 7 0 0 1 14 0v2"/><path d="M16 11h6"/></svg></div>
+        <h4>Head Chef / Sous Chef</h4>
+        <p>Recipe library, food cost dashboard, kitchen production planning, staff notes and performance.</p>
+      </div>
+      <div class="role-card">
+        <div class="role-level">Level 3</div>
+        <div class="role-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></div>
+        <h4>Store / Purchasing</h4>
+        <p>Inventory dashboard, PO management, supplier comms, waste tracking and expiry alerts.</p>
+      </div>
+      <div class="role-card">
+        <div class="role-level">Level 4</div>
+        <div class="role-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+        <h4>Events / Restaurant Mgr</h4>
+        <p>CRM, quote builder, floor management, FOH briefing generator, run sheets, client portal access.</p>
+      </div>
+      <div class="role-card">
+        <div class="role-level">Level 5</div>
+        <div class="role-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <h4>HR Manager</h4>
+        <p>Compliance dashboard, recruitment pipeline, onboarding flows, visa expiry tracking, performance reviews.</p>
+      </div>
+      <div class="role-card">
+        <div class="role-level">Level 6</div>
+        <div class="role-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+        <h4>Operations Manager</h4>
+        <p>Full ops overview, KPI tracking, exception alerts, budget vs actual, daily intelligence briefings.</p>
+      </div>
+      <div class="role-card">
+        <div class="role-level">Level 7</div>
+        <div class="role-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+        <h4>General Manager</h4>
+        <p>Executive dashboard, forecasting, strategic alerts, competitive intelligence, scenario planning.</p>
+      </div>
+      <div class="role-card">
+        <div class="role-level">Level 8</div>
+        <div class="role-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+        <h4>Owner / CEO / Investor</h4>
+        <p>Portfolio view, real-time P&L, strategic KPIs, board-ready reports, growth intelligence.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MOAT -->
+<section class="section" style="background:var(--bg-2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div class="container">
+    <div class="center reveal">
+      <div class="tag">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Why HIVE Wins
+      </div>
+      <h2 class="headline">The moat deepens every day.</h2>
+      <p class="subhead">Unlike generic AI tools, HIVE gets smarter the longer it runs inside your operation. Your data becomes your competitive advantage.</p>
+    </div>
+    <div class="moat-grid reveal">
+      <div class="moat-card">
+        <div class="moat-icon-wrap"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <h3>Institutional Memory</h3>
+        <p>Every event, every client preference, every supplier price, every recipe tweak — stored, structured, and retrievable. Your AI gets smarter as your team gets bigger.</p>
+      </div>
+      <div class="moat-card">
+        <div class="moat-icon-wrap"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div>
+        <h3>Role-Aware Intelligence</h3>
+        <p>The same question asked by a commis chef and a CEO gets different answers — both exactly right for their role. No other platform does this for hospitality.</p>
+      </div>
+      <div class="moat-card">
+        <div class="moat-icon-wrap"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+        <h3>Proactive, Not Reactive</h3>
+        <p>HIVE surfaces issues before they become problems. A food cost spike at 10am. A quote that's been cold for 5 days. A visa expiring in 3 weeks. You act before it costs you.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPLIANCE -->
+<div class="compliance-bar">
+  <div class="container">
+    <div class="compliance-inner">
+      <div class="compliance-badge">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span>PDPA Compliant</span>
+      </div>
+      <div class="compliance-badge">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span>Dubai Municipality Food Safety</span>
+      </div>
+      <div class="compliance-badge">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span>ADAFSA Ready</span>
+      </div>
+      <div class="compliance-badge">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <span>Data Residency: UAE</span>
+      </div>
+      <div class="compliance-badge">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="5 8 10 13 20 4"/><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/></svg>
+        <span>Arabic + English</span>
+      </div>
+      <div class="compliance-badge">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        <span>PWA — Works on Any Device</span>
+      </div>
+    </div>
+  </div>
 </div>
-</main>
+
+<!-- PRICING -->
+<section class="section" id="pricing">
+  <div class="container">
+    <div class="center reveal">
+      <div class="tag">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        Transparent Pricing
+      </div>
+      <h2 class="headline">Priced for real operators.</h2>
+      <p class="subhead">In AED. No hidden fees. Cancel anytime. Enterprise pricing available for groups and multi-site operators.</p>
+    </div>
+
+    <!-- AI Calls Explainer -->
+    <div class="pricing-explainer reveal">
+      <h3>What is an "AI Call"? Let us explain simply.</h3>
+      <p>Every time HIVE's AI generates something for you — a quote, a briefing, an answer to a question, a run sheet, a report — that's an AI call. Think of it as one unit of intelligence consumed. Most daily tasks use 1–5 calls.</p>
+      <div class="ai-call-examples">
+        <div class="ai-call-ex">
+          <div class="action">Ask AI a question</div>
+          <div class="calls">1</div>
+          <div class="desc">AI call per response</div>
+        </div>
+        <div class="ai-call-ex">
+          <div class="action">Generate a quote</div>
+          <div class="calls">3–5</div>
+          <div class="desc">AI calls for full proposal</div>
+        </div>
+        <div class="ai-call-ex">
+          <div class="action">Auto run sheet</div>
+          <div class="calls">8–12</div>
+          <div class="desc">AI calls for full event</div>
+        </div>
+        <div class="ai-call-ex">
+          <div class="action">Daily GM briefing</div>
+          <div class="calls">5–8</div>
+          <div class="desc">AI calls per day</div>
+        </div>
+        <div class="ai-call-ex">
+          <div class="action">Procurement PO</div>
+          <div class="calls">4–6</div>
+          <div class="desc">AI calls per order</div>
+        </div>
+        <div class="ai-call-ex">
+          <div class="action">Review responses</div>
+          <div class="calls">1</div>
+          <div class="desc">AI call per reply</div>
+        </div>
+      </div>
+      <div class="pricing-note">
+        <strong>Staff vs Platform Users:</strong> "Staff" is the total size of your operation. "Platform Users" are the team members who have individual HIVE logins — typically managers, head chefs, coordinators, and key decision-makers. Not every commis chef needs their own account; kitchen teams often use shared tablets with role-based PIN access. This is by design — it keeps the platform fast and focused.
+      </div>
+    </div>
+
+    <div class="pricing-grid reveal">
+      <!-- STARTER -->
+      <div class="pricing-card">
+        <div class="pricing-tier">Starter</div>
+        <div class="pricing-price"><span class="currency">AED</span>499</div>
+        <div class="pricing-period">per month, billed monthly</div>
+        <div class="pricing-org">Best for operations with <strong>up to 15 staff</strong></div>
+        <div class="users-note"><strong>10 individual logins</strong> · shared tablet access for kitchen teams</div>
+        <ul class="pricing-features">
+          <li class="check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span><strong>4 modules</strong> of your choice</span></li>
+          <li class="check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>HIVE AI Assistant</span></li>
+          <li class="limit"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span><strong>5,000 AI calls/mo</strong> ≈ 160/day</span></li>
+          <li class="check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Arabic + English UI</span></li>
+          <li class="check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Email + chat support</span></li>
+          <div class="pricing-divider"></div>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg><span style="color:var(--text-dim)">Multi-site support</span></li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg><span style="color:var(--text-dim)">PMS/POS integrations</span></li>
+        </ul>
+        <a href="mailto:hello@hivehospitality.ai" class="btn btn-outline pricing-cta">Get Started</a>
+        <p class="pricing-meta">No credit card required</p>
+      </div>
+      <!-- GROWTH -->
+      <div class="pricing-card featured">
+        <div class="popular-badge">Most Popular</div>
+        <div class="pricing-tier">Growth</div>
+        <div class="pricing-price"><span class="currency">AED</span>1,499</div>
+        <div class="pricing-period">per month, billed monthly</div>
+        <div class="pricing-org">Best for operations with <strong>16–100 staff</strong></div>
+        <div class="users-note"><strong>50 individual logins</strong> · full team access</div>
+        <ul class="pricing-features">
+          <li class="check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span><strong>7 modules</strong> of your choice</span></li>
+          <li class="check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>HIVE AI Assistant (advanced)</span></li>
+          <li class="limit"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span><strong>25,000 AI calls/mo</strong> ≈ 830/day</span></li>
+          <li class="check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Arabic + English UI</span></li>
+          <li class="check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Priority support</span></li>
+          <li class="check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Xero / QuickBooks sync</span></li>
+          <div class="pricing-divider"></div>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg><span style="color:var(--text-dim)">Multi-site support</span></li>
+        </ul>
+        <a href="mailto:hello@hivehospitality.ai" class="btn btn-primary pricing-cta">Request Access</a>
+        <p class="pricing-meta">14-day free trial · No credit card</p>
+      </div>
+      <!-- PROFESSIONAL -->
+      <div class="pricing-card">
+        <div class="pricing-tier">Professional</div>
+        <div class="pricing-price"><span class="currency">AED</span>3,499</div>
+        <div class="pricing-period">per month, billed monthly</div>
+        <div class="pricing-org">Best for operations with <strong>101–500 staff</strong></div>
+        <div class="users-note"><strong>200 individual logins</strong> · advanced role controls</div>
+        <ul class="pricing-features">
+          <li class="check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span><strong>All 9 modules</strong> included</span></li>
+          <li class="check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>HIVE AI Assistant (full power)</span></li>
+          <li class="limit"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span><strong>100,000 AI calls/mo</strong></span></li>
+          <li class="check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Multi-site dashboard</span></li>
+          <li class="check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>PMS integration (Opera)</span></li>
+          <li class="check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>WhatsApp Business API</span></li>
+          <li class="check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Dedicated account manager</span></li>
+        </ul>
+        <a href="mailto:hello@hivehospitality.ai" class="btn btn-outline pricing-cta">Request Access</a>
+        <p class="pricing-meta">Custom onboarding included</p>
+      </div>
+      <!-- ENTERPRISE -->
+      <div class="pricing-card">
+        <div class="pricing-tier">Enterprise</div>
+        <div class="pricing-price" style="font-size:28px;margin-top:8px">Custom</div>
+        <div class="pricing-period">tailored to your group</div>
+        <div class="pricing-org">For <strong>500+ staff</strong> and multi-property groups</div>
+        <div class="users-note"><strong>Unlimited logins</strong> · portfolio-level access</div>
+        <ul class="pricing-features">
+          <li class="check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Everything in Professional</span></li>
+          <li class="check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span><strong>Unlimited</strong> AI calls</span></li>
+          <li class="check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Custom AI model training</span></li>
+          <li class="check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>On-premise / private cloud option</span></li>
+          <li class="check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>SLA guarantees + 24/7 support</span></li>
+          <li class="check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Board-level reporting</span></li>
+          <li class="check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Custom integrations &amp; API</span></li>
+        </ul>
+        <a href="mailto:hello@hivehospitality.ai" class="btn btn-outline pricing-cta">Talk to Us</a>
+        <p class="pricing-meta">Flexible billing · Annual discounts</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section" style="background:var(--bg-2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div class="container">
+    <div class="center reveal">
+      <div class="tag">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        Early Operators
+      </div>
+      <h2 class="headline">What operators are saying.</h2>
+      <p class="subhead">HIVE is in private beta with select GCC operators. These are their words.</p>
+    </div>
+    <div class="testi-grid reveal">
+      <div class="testi-card">
+        <div class="testi-stars">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#F59E0B" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#F59E0B" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#F59E0B" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#F59E0B" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#F59E0B" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <blockquote>"We quoted a 400-pax gala in 22 minutes. Before HIVE, that took half a day. The client signed the same afternoon."</blockquote>
+        <div class="testi-author">
+          <div class="testi-avatar">S</div>
+          <div>
+            <div class="testi-name">Sarah Al Mansoori</div>
+            <div class="testi-role">Director of Events, Catering Co. · Dubai</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#F59E0B" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#F59E0B" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#F59E0B" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#F59E0B" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#F59E0B" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <blockquote>"My food cost dropped 2.1% in the first month. HIVE flagged that two of our star dishes were actually margin killers. We fixed the pricing before it became a crisis."</blockquote>
+        <div class="testi-author">
+          <div class="testi-avatar">M</div>
+          <div>
+            <div class="testi-name">Mohammed Al Rashid</div>
+            <div class="testi-role">Head Chef &amp; Owner, Restaurant Group · Abu Dhabi</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#F59E0B" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#F59E0B" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#F59E0B" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#F59E0B" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#F59E0B" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <blockquote>"The health inspection briefing feature alone is worth the subscription. My team is always ready. We passed our last audit with zero corrective actions."</blockquote>
+        <div class="testi-author">
+          <div class="testi-avatar">F</div>
+          <div>
+            <div class="testi-name">Fatima Hassan</div>
+            <div class="testi-role">Director of F&amp;B, 4-Star Hotel · Sharjah</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section-sm" id="faq">
+  <div class="container">
+    <div class="center reveal">
+      <div class="tag">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        FAQ
+      </div>
+      <h2 class="headline">Questions we hear often.</h2>
+    </div>
+    <div class="faq-list reveal">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Is HIVE a replacement for my POS system?
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <div class="faq-a">No. HIVE is the intelligence layer that sits above your existing tools — including your POS. We integrate with the systems you already have and make them smarter. Think of HIVE as the brain, and your POS as the hands. They work together.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          What happens to our data? Is it safe?
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <div class="faq-a">Your data is yours. HIVE is PDPA-compliant, hosted in the UAE (Dubai region), and uses enterprise-grade row-level security — meaning your data is completely isolated from every other client. We do not use your operational data to train models for other businesses. Full stop.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          How long does it take to set up?
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <div class="faq-a">Most teams are fully operational within 48 hours. We handle the onboarding — uploading your menus, supplier lists, staff profiles, and client data. Your team doesn't need any technical knowledge. If they can use WhatsApp, they can use HIVE.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          What if I run out of AI calls?
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <div class="faq-a">We'll notify you when you reach 80% usage. You can top up with additional call packs at any time (starting from AED 99 per 5,000 calls), or upgrade to the next tier. We never hard-cut your service mid-shift — safety-critical functions like allergen lookups are never gated by usage limits.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Does HIVE work in Arabic?
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <div class="faq-a">Yes — fully. Arabic is a first-class language in HIVE, not a translation afterthought. The interface switches to RTL layout, the AI assistant responds in Arabic with the appropriate formal register, and documents are generated in both languages simultaneously.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <div class="tag" style="margin-bottom:28px">
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+    Private Beta — Limited Spots
+  </div>
+  <h2>Ready to run a smarter operation?</h2>
+  <p>Join our private beta. We're onboarding 5 anchor clients in the GCC before our public launch. You'll get full access, personal onboarding, and a seat at the table to shape what HIVE becomes.</p>
+  <div class="final-cta-actions">
+    <a href="mailto:hello@hivehospitality.ai" class="btn btn-primary btn-lg">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+      Apply for Beta Access
+    </a>
+    <a href="mailto:hello@hivehospitality.ai" class="btn btn-outline btn-lg">Schedule a Demo</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
 <footer>
-<span>© 2025 HIVE Hospitality Intelligence & Venue Engine</span>
-<span>🇦🇪 Built for the GCC · Dubai, UAE</span>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="logo-text">HIVE</span>
+        <p>The AI operating system for the hospitality industry. Built for the GCC. Designed for every role — from kitchen to boardroom.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="#modules">9 Modules</a></li>
+          <li><a href="#verticals">3 Verticals</a></li>
+          <li><a href="#roles">8 Role Levels</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="mailto:hello@hivehospitality.ai">About</a></li>
+          <li><a href="mailto:hello@hivehospitality.ai">Careers</a></li>
+          <li><a href="mailto:hello@hivehospitality.ai">Press</a></li>
+          <li><a href="mailto:hello@hivehospitality.ai">Investors</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:hello@hivehospitality.ai">hello@hivehospitality.ai</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="mailto:hello@hivehospitality.ai">Privacy Policy</a></li>
+          <li><a href="mailto:hello@hivehospitality.ai">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 HIVE — Hospitality Intelligence & Venue Engine. All rights reserved.</p>
+      <div class="footer-flags">
+        <span>🇦🇪 Built for the GCC · Dubai, UAE</span>
+      </div>
+    </div>
+  </div>
 </footer>
+
+<script>
+// Vertical tab switching
+function switchTab(id) {
+  document.querySelectorAll('.vert-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.vert-content').forEach(c => c.classList.remove('active'));
+  event.target.classList.add('active');
+  document.getElementById('tab-' + id).classList.add('active');
+}
+
+// FAQ accordion
+function toggleFaq(btn) {
+  const item = btn.parentElement;
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+
+// Scroll reveal
+const revealEls = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+}, { threshold: 0.1 });
+revealEls.forEach(el => observer.observe(el));
+
+// Nav shadow on scroll
+window.addEventListener('scroll', () => {
+  document.querySelector('nav').style.boxShadow = window.scrollY > 20 ? '0 1px 40px rgba(0,0,0,0.4)' : 'none';
+});
+</script>
 </body>
 </html>
